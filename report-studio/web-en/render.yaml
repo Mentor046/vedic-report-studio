@@ -1,0 +1,20 @@
+# Render service definition for Vedic Report Studio (English edition).
+# WeasyPrint needs system libraries (Pango, Cairo) that Render's native
+# Python environment does not provide, so the service runs from the
+# Dockerfile at the repository root (dockerContext = repo root).
+# Place this file's service definition at the repo root if you redeploy
+# via a Render Blueprint; the live service was created through the API.
+services:
+  - type: web
+    name: vedic-report-studio
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    envVars:
+      # Member access code issued to Gumroad members. Set the real value
+      # in the Render dashboard / API at sales launch — never commit it.
+      - key: REPORT_STUDIO_ACCESS_CODE
+        sync: false
